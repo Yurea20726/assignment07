@@ -1,3 +1,4 @@
+from pathlib import Path
 import pandas as pd
 
 VALID_EVENT_TYPES = {
@@ -23,5 +24,5 @@ df["timestamp"] = pd.to_datetime(
 ).dt.strftime("%Y-%m-%dT%H:%M:%S")
 
 df = df.dropna()
-
+Path("data/clean").mkdir(parents=True, exist_ok=True)
 df.to_csv("data/clean/events.csv", index=False)
